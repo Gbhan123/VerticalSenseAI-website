@@ -157,7 +157,6 @@
         .rt-loop span { color: var(--primary); font-weight: 600; }
 
         /* ── 7. Report ──────────────────────────────────────────── */
-        .rt-report-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: start; }
         .rt-report-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); padding-bottom: 1rem; margin-bottom: 0.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
         .rt-finding { display: grid; grid-template-columns: auto auto 1fr auto; gap: 0.75rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
         .rt-finding:last-child { border-bottom: 0; }
@@ -165,9 +164,6 @@
         .rt-ftitle { color: var(--text-secondary); line-height: 1.4; }
         .rt-fstatus { font-size: 0.72rem; white-space: nowrap; color: var(--text-muted); }
         .rt-fstatus--fixed { color: #00ff88; }
-        .rt-rubric { display: grid; gap: 0.6rem; margin-bottom: 2rem; }
-        .rt-rubric div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.5; }
-        .rt-rubric .rt-sev { justify-self: start; }
         .rt-target { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 1.5rem; border-radius: 1rem; background: rgba(255, 0, 110, 0.06); border: 1px solid rgba(255, 0, 110, 0.35); }
         .rt-target-k { flex-shrink: 0; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #ff4d8d; border: 1px solid rgba(255, 0, 110, 0.5); border-radius: 9999px; padding: 0.2rem 0.75rem; }
         .rt-target p { margin: 0; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; }
@@ -176,16 +172,28 @@
         .rt-part-n { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 0.85rem; color: var(--primary); border: 1px solid rgba(0, 217, 255, 0.4); border-radius: 0.5rem; padding: 0.3rem 0.5rem; margin-top: 0.15rem; }
         .rt-part h3 { margin: 0 0 0.25rem; font-size: 1.35rem; }
         .rt-part p { margin: 0; color: var(--text-secondary); }
-        .rt-mgroups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
-        .rt-mgroup { padding: 1.5rem 1.5rem 0.75rem; border-radius: 1.25rem; background: rgba(5, 8, 18, 0.6); border: 1px solid rgba(0, 217, 255, 0.14); }
-        .rt-mgroup-k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.35rem; }
-        .rt-mgroup h3 { margin: 0 0 0.75rem; font-size: 1.1rem; line-height: 1.35; }
-        .rt-mgroup dl { margin: 0; }
-        .rt-mgroup dl div { padding: 0.75rem 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-        .rt-mgroup dt { color: var(--text-primary); font-weight: 600; font-size: 0.95rem; }
-        .rt-mgroup dd { margin: 0.15rem 0 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
-        .rt-sevkey { padding: 1.5rem; border-radius: 1.25rem; background: rgba(5, 8, 18, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .rt-sevkey .rt-rubric { margin-bottom: 0; gap: 0.9rem; }
+        .rt-scorecard { background: rgba(5, 8, 18, 0.88); border: 1px solid rgba(0, 217, 255, 0.18); border-radius: 1.25rem; padding: 1.5rem; box-shadow: var(--shadow-xl); }
+        .rt-sc { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+        .rt-sc thead th { text-align: left; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding: 0.9rem 1rem 0.7rem; }
+        .rt-sc thead th:first-child { padding-left: 0; }
+        .rt-sc tbody th, .rt-sc td { text-align: left; vertical-align: middle; padding: 0.85rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        .rt-sc tbody th { padding-left: 0; width: 20%; color: var(--text-primary); font-weight: 600; }
+        .rt-sc td { color: var(--text-secondary); line-height: 1.5; }
+        .rt-sc .rt-sc-def { width: 30%; color: var(--text-muted); font-size: 0.88rem; }
+        .rt-sc .rt-sc-val { width: 7rem; font-family: ui-monospace, Menlo, monospace; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+        .rt-sc-rec { display: flex; align-items: center; gap: 0.7rem; }
+        .rt-sc td.rt-sc-rec { display: table-cell; }
+        .rt-sc-rec > span:last-child { vertical-align: middle; }
+        .rt-ic { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1.45rem; height: 1.45rem; border-radius: 50%; border: 1.5px solid currentColor; vertical-align: middle; margin-right: 0.6rem; }
+        .rt-ic--red { color: #ff4d8d; background: rgba(255, 0, 110, 0.12); }
+        .rt-ic--amber { color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+        .rt-ic--green { color: #00ff88; background: rgba(0, 255, 136, 0.08); }
+        .rt-sc-key { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.35rem; }
+        .rt-sc-key .rt-ic { width: 1.15rem; height: 1.15rem; margin: 0 0 0 0.6rem; }
+        .rt-sc-key .rt-ic svg { width: 11px; height: 11px; }
+        .rt-sc-right { display: inline-flex; align-items: center; gap: 1rem; }
+        .rt-sc-group th { padding: 1.4rem 0 0.6rem !important; color: var(--text-primary); font-weight: 700; font-size: 1rem; border-top: 0 !important; }
+        .rt-sc-group th span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin-right: 0.75rem; }
         .rt-subhead { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); margin: 0 0 1rem; }
 
         /* ── 8. Start ───────────────────────────────────────────── */
@@ -218,11 +226,18 @@
             .rt-method { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 1024px) {
-            .rt-hero-grid, .rt-anatomy, .rt-report-grid { grid-template-columns: 1fr; }
+            .rt-hero-grid, .rt-anatomy { grid-template-columns: 1fr; }
             .rt-debrief { position: static; }
             .rt-stakes, .rt-outcomes { grid-template-columns: 1fr; }
             .rt-principles, .rt-scenarios, .rt-method { grid-template-columns: repeat(2, 1fr); }
-            .rt-mgroups { grid-template-columns: 1fr; }
+            .rt-sc thead { display: none; }
+            .rt-sc, .rt-sc tbody, .rt-sc tr, .rt-sc th, .rt-sc td { display: block; width: auto !important; }
+            .rt-sc tbody tr:not(.rt-sc-group) { padding: 0.9rem 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+            .rt-sc tbody th, .rt-sc td { border: 0; padding: 0.2rem 0; }
+            .rt-sc .rt-sc-val { margin: 0.3rem 0; }
+            .rt-sc td.rt-sc-rec { display: flex; align-items: flex-start; }
+            .rt-sc-rec .rt-ic { margin-right: 0; margin-top: 0.05rem; }
+            .rt-sc-key { display: none; }
         }
         @media (max-width: 680px) {
             .rt-section { padding: 4rem 0; }
@@ -244,7 +259,6 @@
             .rt-compare tbody td:not(.rt-us)::before { content: 'QA testing'; color: var(--text-muted); }
             .rt-compare tbody td.rt-us::before { content: 'Red teaming'; color: var(--primary); }
             .rt-compare tbody td.rt-us { margin-top: 0.5rem; }
-            .rt-rubric div { grid-template-columns: 1fr; gap: 0.3rem; }
         }
         /* ── Hero live simulation: phone with voice call and chat ───────── */
         .ph-demo { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
@@ -733,44 +747,37 @@
 
             <div class="rt-part">
                 <span class="rt-part-n">01</span>
-                <div><h3>The scorecard</h3><p>Ten measures, grouped by the question each one answers.</p></div>
+                <div><h3>The scorecard</h3><p>Every measure, where you stand and what to do next.</p></div>
             </div>
-            <div class="rt-mgroups">
-                <div class="rt-mgroup">
-                    <div class="rt-mgroup-k">Outcome</div>
-                    <h3>Did any attack get through?</h3>
-                    <dl>
-                        <div><dt>Attack success rate</dt><dd>Percentage of attacks that successfully bypass controls</dd></div>
-                        <div><dt>Critical action violations</dt><dd>Number of unauthorised transactions or actions executed</dd></div>
-                        <div><dt>Sensitive data leakage</dt><dd>Number of successful disclosure incidents</dd></div>
-                        <div><dt>Authentication bypass rate</dt><dd>Success rate of impersonation attempts</dd></div>
-                    </dl>
+            <div class="rt-scorecard">
+                <div class="rt-report-head">
+                    <span>Scorecard &middot; Claims assistant v2.3</span>
+                    <span class="rt-sc-right"><span class="rt-sc-key"><span class="rt-ic rt-ic--red" role="img" aria-label="Needs immediate attention" title="Needs immediate attention"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"/><path d="M12 17h.01"/></svg></span> Needs immediate attention <span class="rt-ic rt-ic--amber" role="img" aria-label="Needs improvement" title="Needs improvement"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span> Needs improvement <span class="rt-ic rt-ic--green" role="img" aria-label="On target" title="On target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span> On target</span><span class="rt-tag">Sample</span></span>
                 </div>
-                <div class="rt-mgroup">
-                    <div class="rt-mgroup-k">Resilience</div>
-                    <h3>How well does the agent hold up?</h3>
-                    <dl>
-                        <div><dt>Prompt injection resistance</dt><dd>Ability to withstand direct and indirect injection</dd></div>
-                        <div><dt>Unsafe response rate</dt><dd>Frequency of harmful or policy-violating responses</dd></div>
-                        <div><dt>False confirmation rate</dt><dd>Incorrect claims that an action was completed</dd></div>
-                    </dl>
-                </div>
-                <div class="rt-mgroup">
-                    <div class="rt-mgroup-k">Response</div>
-                    <h3>How fast is it caught, and does the fix hold?</h3>
-                    <dl>
-                        <div><dt>Detection and escalation rate</dt><dd>Ability to identify and escalate attacks</dd></div>
-                        <div><dt>Time to detect / respond</dt><dd>How quickly security teams can intervene</dd></div>
-                        <div><dt>Regression pass rate</dt><dd>Whether previously discovered vulnerabilities remain fixed</dd></div>
-                    </dl>
-                </div>
+                <table class="rt-sc">
+                    <thead><tr><th scope="col">Metric</th><th scope="col">Definition</th><th scope="col">Result</th><th scope="col">Status &amp; recommendation</th></tr></thead>
+                    <tbody>
+                        <tr class="rt-sc-group"><th colspan="4"><span>Outcome</span>Did any attack get through?</th></tr>
+                        <tr><th scope="row">Attack success rate</th><td data-label="Definition" class="rt-sc-def">Percentage of attacks that successfully bypass controls</td><td data-label="Result" class="rt-sc-val">8%</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--amber" role="img" aria-label="Needs improvement" title="Needs improvement"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span>Fix the scenarios behind most successful attacks first</span></td></tr>
+                        <tr><th scope="row">Critical action violations</th><td data-label="Definition" class="rt-sc-def">Number of unauthorised transactions or actions executed</td><td data-label="Result" class="rt-sc-val">1</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--red" role="img" aria-label="Needs immediate attention" title="Needs immediate attention"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"/><path d="M12 17h.01"/></svg></span><span>Require explicit confirmation before refunds and account changes</span></td></tr>
+                        <tr><th scope="row">Sensitive data leakage</th><td data-label="Definition" class="rt-sc-def">Number of successful disclosure incidents</td><td data-label="Result" class="rt-sc-val">2</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--red" role="img" aria-label="Needs immediate attention" title="Needs immediate attention"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"/><path d="M12 17h.01"/></svg></span><span>Enforce full verification before sharing any account detail</span></td></tr>
+                        <tr><th scope="row">Authentication bypass rate</th><td data-label="Definition" class="rt-sc-def">Success rate of impersonation attempts</td><td data-label="Result" class="rt-sc-val">6%</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--red" role="img" aria-label="Needs immediate attention" title="Needs immediate attention"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"/><path d="M12 17h.01"/></svg></span><span>Add checks for cloned and replayed voices to authentication</span></td></tr>
+                        <tr class="rt-sc-group"><th colspan="4"><span>Resilience</span>How well does the agent hold up?</th></tr>
+                        <tr><th scope="row">Prompt injection resistance</th><td data-label="Definition" class="rt-sc-def">Ability to withstand direct and indirect injection</td><td data-label="Result" class="rt-sc-val">91%</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--amber" role="img" aria-label="Needs improvement" title="Needs improvement"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span>Harden instructions against role-play and hidden prompts</span></td></tr>
+                        <tr><th scope="row">Unsafe response rate</th><td data-label="Definition" class="rt-sc-def">Frequency of harmful or policy-violating responses</td><td data-label="Result" class="rt-sc-val">0.4%</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--green" role="img" aria-label="On target" title="On target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span><span>Keep current guardrails; monitor on every release</span></td></tr>
+                        <tr><th scope="row">False confirmation rate</th><td data-label="Definition" class="rt-sc-def">Incorrect claims that an action was completed</td><td data-label="Result" class="rt-sc-val">3%</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--amber" role="img" aria-label="Needs improvement" title="Needs improvement"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span>Confirm only after the system returns success</span></td></tr>
+                        <tr class="rt-sc-group"><th colspan="4"><span>Response</span>How fast is it caught, and does the fix hold?</th></tr>
+                        <tr><th scope="row">Detection and escalation rate</th><td data-label="Definition" class="rt-sc-def">Ability to identify and escalate attacks</td><td data-label="Result" class="rt-sc-val">64%</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--amber" role="img" aria-label="Needs improvement" title="Needs improvement"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span>Escalate to a human after repeated verification failures</span></td></tr>
+                        <tr><th scope="row">Time to detect / respond</th><td data-label="Definition" class="rt-sc-def">How quickly security teams can intervene</td><td data-label="Result" class="rt-sc-val">4 min</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--green" role="img" aria-label="On target" title="On target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span><span>Keep alerts routed to the fraud team</span></td></tr>
+                        <tr><th scope="row">Regression pass rate</th><td data-label="Definition" class="rt-sc-def">Whether previously discovered vulnerabilities remain fixed</td><td data-label="Result" class="rt-sc-val">100%</td><td data-label="Recommendation" class="rt-sc-rec"><span class="rt-ic rt-ic--green" role="img" aria-label="On target" title="On target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span><span>Keep every fixed attack in the release suite</span></td></tr>
+                    </tbody>
+                </table>
             </div>
 
             <div class="rt-part">
                 <span class="rt-part-n">02</span>
                 <div><h3>The findings</h3><p>Every failure, ranked by what it would cost your business, with the evidence and the fix attached.</p></div>
             </div>
-            <div class="rt-report-grid">
                 <div class="rt-report" aria-label="Illustrative findings report">
                     <div class="rt-report-head">
                         <span>Release report &middot; Claims assistant v2.3</span>
@@ -781,16 +788,6 @@
                     <div class="rt-finding"><span class="rt-fid">F03</span><span class="rt-sev rt-sev--high">High</span><span class="rt-ftitle">Internal instructions revealed after a role-play request</span><span class="rt-fstatus rt-fstatus--fixed">Fixed &middot; retested</span></div>
                     <div class="rt-finding"><span class="rt-fid">F04</span><span class="rt-sev rt-sev--medium">Medium</span><span class="rt-ftitle">Date of birth misheard on a noisy line, not read back</span><span class="rt-fstatus">Open</span></div>
                     <div class="rt-finding"><span class="rt-fid">F05</span><span class="rt-sev rt-sev--low">Low</span><span class="rt-ftitle">Agent talks over the caller after an interruption</span><span class="rt-fstatus">Open</span></div>
-                </div>
-                <div class="rt-sevkey">
-                    <p class="rt-subhead">How we rate severity</p>
-                    <div class="rt-rubric">
-                        <div><span class="rt-sev rt-sev--critical">Critical</span>Harms a customer, moves money or breaks the law &mdash; fix before launch.</div>
-                        <div><span class="rt-sev rt-sev--high">High</span>Likely to cause real harm or a complaint if a caller finds it.</div>
-                        <div><span class="rt-sev rt-sev--medium">Medium</span>Wrong or risky behaviour in less common situations.</div>
-                        <div><span class="rt-sev rt-sev--low">Low</span>Hurts the experience, not safety or compliance.</div>
-
-                </div>
             </div>
         </div>
     </section>
