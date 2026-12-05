@@ -24,6 +24,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         about: resolve(__dirname, 'VS-AboutUS.html'),
         careers: resolve(__dirname, 'VS-Careers.html'),
+        redTeaming: resolve(__dirname, 'VS-RedTeaming.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         notFound: resolve(__dirname, '404.html'),
         articleBI: resolve(__dirname, 'VS-Insight-Articles/VS-Insight-Article-BIDisruption.html'),
