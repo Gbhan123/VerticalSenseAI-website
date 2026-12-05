@@ -3044,8 +3044,22 @@ p {
 .product-cta {
     display: flex;
     gap: 0.75rem;
-    flex-wrap: wrap;
     padding-top: 0.25rem;
+}
+
+/* Two buttons share one line, each half the card width */
+.product-cta .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.8rem 0.6rem;
+    font-size: 0.92rem;
+    white-space: nowrap;
+}
+
+/* Narrow phones: not enough room for two buttons, so stack them */
+@media (max-width: 480px) {
+    .product-cta { flex-direction: column; }
+    .product-cta .btn { flex: none; }
 }
 
 /* ── Footer "Soon" variant tag ───────────────────────────────────────── */
