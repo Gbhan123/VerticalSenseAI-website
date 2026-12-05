@@ -2825,12 +2825,6 @@ p {
     color: #f59e0b;
 }
 
-.product-status--early {
-    background: rgba(255, 0, 110, 0.1);
-    border: 1px solid rgba(255, 0, 110, 0.35);
-    color: #ff4d8d;
-}
-
 .product-status-dot {
     width: 6px;
     height: 6px;
