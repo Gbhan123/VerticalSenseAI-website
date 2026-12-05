@@ -1184,6 +1184,54 @@ p {
     color: var(--text-secondary);
 }
 
+/* Spam trap: hidden from people, filled in by bots */
+.form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.form-status {
+    margin: 0;
+    font-size: 0.9rem;
+    min-height: 1.2em;
+}
+
+.form-status--ok { color: #34d399; }
+.form-status--error { color: #f87171; }
+.form-status a { color: var(--primary); }
+
+.form-privacy {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.form-privacy a,
+.footer-bottom a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+}
+
+/* Privacy policy page */
+.legal {
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.legal h2 {
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    margin: 2.25rem 0 0.75rem;
+}
+
+.legal ul { padding-left: 1.25rem; }
+.legal a { color: var(--primary); }
+
 .footer {
     background: var(--bg-darker);
     border-top: 1px solid rgba(0, 217, 255, 0.1);

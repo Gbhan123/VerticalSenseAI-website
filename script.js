@@ -74,20 +74,38 @@ if (contactForm) contactForm.addEventListener('submit', function(e) {
         return;
     }
 
-    // Simulate form submission
-    const submitButton = this.querySelector('button[type="submit"]');
+    // Send through FormSubmit, which emails the enquiry to contact@verticalsense.ai
+    const form = this;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const status = document.getElementById('formStatus');
     const originalText = submitButton.textContent;
+    const endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
     submitButton.textContent = 'Sending...';
     submitButton.disabled = true;
+    status.className = 'form-status';
+    status.textContent = '';
 
-    // Simulate API call
-    setTimeout(() => {
-        alert('Thank you for your message! We\'ll get back to you within 24 hours.');
-        this.reset();
-        submitButton.textContent = originalText;
-        submitButton.disabled = false;
-    }, 1000);
+    fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: formData
+    })
+        .then(res => res.json().then(body => ({ ok: res.ok, body })))
+        .then(({ ok, body }) => {
+            if (!ok || String(body.success) !== 'true') throw new Error(body.message || 'Send failed');
+            form.reset();
+            status.classList.add('form-status--ok');
+            status.textContent = 'Thank you. Your message has been sent and we will get back to you shortly.';
+        })
+        .catch(() => {
+            status.classList.add('form-status--error');
+            status.innerHTML = 'Sorry, your message could not be sent. Please email us at <a href="mailto:contact@verticalsense.ai">contact@verticalsense.ai</a>.';
+        })
+        .finally(() => {
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+        });
 });
 
 // Intersection Observer for animations
