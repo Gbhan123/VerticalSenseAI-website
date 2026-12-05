@@ -57,9 +57,9 @@ body::before {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 105rem;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(1.25rem, 3.4vw, 4rem);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -290,9 +290,9 @@ p {
 }
 
 .nav-container {
-    max-width: 1200px;
+    max-width: 105rem;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(1.25rem, 3.4vw, 4rem);
 }
 
 .nav-content {
@@ -408,9 +408,9 @@ p {
 }
 
 .hero-container {
-    max-width: 1200px;
+    max-width: 105rem;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(1.25rem, 3.4vw, 4rem);
     position: relative;
     z-index: 1;
 }
@@ -645,102 +645,183 @@ p {
     gap: 1.5rem;
 }
 
-/* How we work: Strategy, Solutions, Scale as full-width rows under the industries */
-.solutions-approach {
-    margin-top: 2rem;
+/* How we work: one compact panel under the industries, linked to all four cards */
+.approach-link {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    height: 2.25rem;
+}
+
+/* a short line down from the centre of each industry card... */
+.approach-link span {
+    position: relative;
+}
+
+.approach-link span::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 1.1rem;
+    background: rgba(255, 0, 110, 0.5);
+}
+
+/* ...joined by one horizontal line, with a stem down to the services panel */
+.approach-link::before {
+    content: '';
+    position: absolute;
+    top: 1.1rem;
+    left: calc((100% - 4.5rem) / 8);
+    right: calc((100% - 4.5rem) / 8);
+    height: 1px;
+    background: rgba(255, 0, 110, 0.5);
+}
+
+.approach-link::after {
+    content: '';
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    width: 1px;
+    height: 1.15rem;
+    background: rgba(255, 0, 110, 0.5);
+}
+
+.approach {
     scroll-margin-top: 5rem;
+    text-align: center;
 }
 
-.solutions-approach .services-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-}
-
-.solutions-approach .service-card {
-    display: grid;
-    grid-template-columns: 14rem 1fr 26rem;
-    align-items: center;
-    gap: 2.5rem;
-    text-align: left;
-    padding: 1.75rem 2.25rem;
-}
-
-.solutions-approach .service-card:hover {
-    transform: translateY(-4px);
-}
-
-.solutions-approach .service-head {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-        "icon step"
-        "icon title";
-    column-gap: 1rem;
-    align-items: center;
-}
-
-.solutions-approach .service-icon {
-    grid-area: icon;
-    width: 3.25rem;
-    height: 3.25rem;
-    margin: 0;
-}
-
-.solutions-approach .service-step {
-    grid-area: step;
-    font-size: 0.8rem;
+.approach-label {
+    display: inline-block;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    margin: 0;
-    background: none;
-    -webkit-text-fill-color: var(--primary);
-    color: var(--primary);
-    align-self: end;
+    text-transform: uppercase;
+    color: #ff4d8d;
+    background: rgba(255, 0, 110, 0.08);
+    border: 1px solid rgba(255, 0, 110, 0.35);
+    border-radius: 9999px;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 0.9rem;
 }
 
-.solutions-approach .service-title {
-    grid-area: title;
-    font-size: 1.4rem;
-    margin: 0;
-    align-self: start;
+.approach-panel {
+    text-align: left;
+    background: linear-gradient(135deg, rgba(255, 0, 110, 0.06) 0%, rgba(0, 217, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 0, 110, 0.22);
+    border-radius: 1rem;
+    overflow: hidden;
 }
 
-.solutions-approach .service-description {
-    margin: 0;
-}
-
-.solutions-approach .service-features {
+.approach-row {
     display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    gap: 0.5rem 1.5rem;
-    margin: 0;
+    grid-template-columns: 12rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 1.75rem;
+    transition: background var(--transition-fast);
 }
 
-.solutions-approach .service-features li {
+.approach-row + .approach-row {
+    border-top: 1px solid rgba(255, 0, 110, 0.12);
+}
+
+.approach-row:hover {
+    background: rgba(255, 0, 110, 0.05);
+}
+
+.approach-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.approach-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.6rem;
+    color: #ff4d8d;
+    background: rgba(255, 0, 110, 0.1);
+    border: 1px solid rgba(255, 0, 110, 0.3);
+}
+
+.approach-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ff4d8d;
+}
+
+.approach-name h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
     margin: 0;
-    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.approach-desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.approach-points {
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+}
+
+.approach-points li {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9999px;
+    padding: 0.2rem 0.7rem;
+}
+
+@media (max-width: 1300px) {
+    .approach-row {
+        grid-template-columns: 12rem minmax(0, 1fr);
+        row-gap: 0.6rem;
+    }
+    .approach-points {
+        grid-column: 2;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
 }
 
 @media (max-width: 1100px) {
-    .solutions-approach .service-card {
-        grid-template-columns: 13rem 1fr;
+    .approach-link {
+        display: none;
     }
-    .solutions-approach .service-features {
-        grid-column: 1 / -1;
-        grid-template-columns: repeat(4, auto);
-        justify-content: start;
+    .approach {
+        margin-top: 2rem;
     }
 }
 
-@media (max-width: 700px) {
-    .solutions-approach .service-card {
+@media (max-width: 640px) {
+    .approach-row {
         grid-template-columns: 1fr;
-        gap: 1rem;
-        padding: 1.5rem;
+        padding: 1.1rem 1.25rem;
     }
-    .solutions-approach .service-features {
-        grid-template-columns: 1fr 1fr;
+    .approach-points {
+        grid-column: 1;
     }
 }
 
@@ -1346,7 +1427,7 @@ p {
 
 .footer-main {
     text-align: center;
-    max-width: 1200px;
+    max-width: 105rem;
 }
 
 .footer-title {
@@ -2989,4 +3070,9 @@ p {
     .products-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* Insight articles: keep body text at a comfortable reading width on wide screens */
+.article .container {
+    max-width: 960px;
 }
