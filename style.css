@@ -2747,7 +2747,6 @@ p {
 .hero-quad .quad-title { font-size: 0.98rem; }
 .hero-quad .quad-desc { font-size: 0.82rem; line-height: 1.55; }
 .hero-quad-result { text-align: center; margin-top: 1rem; font-size: 1.05rem; font-weight: 800; background: var(--gradient-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.hero-quad-result span { margin-right: 0.35rem; opacity: 0.7; }
 .hero-visual:has(.hero-quad) { min-height: 0; }
 .hero-quad .quad-num { display: none; }
 @media (max-width: 1024px) { .hero-quad { margin: 0 auto; } }
