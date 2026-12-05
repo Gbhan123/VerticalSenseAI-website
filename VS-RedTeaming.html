@@ -157,7 +157,7 @@
         .rt-loop span { color: var(--primary); font-weight: 600; }
 
         /* ── 7. Report ──────────────────────────────────────────── */
-        .rt-report-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
+        .rt-report-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: start; }
         .rt-report-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); padding-bottom: 1rem; margin-bottom: 0.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
         .rt-finding { display: grid; grid-template-columns: auto auto 1fr auto; gap: 0.75rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
         .rt-finding:last-child { border-bottom: 0; }
@@ -168,13 +168,24 @@
         .rt-rubric { display: grid; gap: 0.6rem; margin-bottom: 2rem; }
         .rt-rubric div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.5; }
         .rt-rubric .rt-sev { justify-self: start; }
-        .rt-metrics-wrap { margin-top: 3.5rem; }
-        .rt-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 3rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-        .rt-metric { display: grid; grid-template-columns: 15rem 1fr; gap: 1.25rem; padding: 0.95rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); line-height: 1.5; }
-        .rt-metric b { color: var(--text-primary); font-weight: 600; }
-        .rt-metric span { color: var(--text-secondary); font-size: 0.95rem; }
-        .rt-target { margin-top: 1.75rem; padding: 1.1rem 1.5rem; border-radius: 1rem; background: rgba(255, 0, 110, 0.06); border: 1px solid rgba(255, 0, 110, 0.3); color: var(--text-secondary); line-height: 1.6; }
-        .rt-target b { color: #ff4d8d; }
+        .rt-target { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 1.5rem; border-radius: 1rem; background: rgba(255, 0, 110, 0.06); border: 1px solid rgba(255, 0, 110, 0.35); }
+        .rt-target-k { flex-shrink: 0; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #ff4d8d; border: 1px solid rgba(255, 0, 110, 0.5); border-radius: 9999px; padding: 0.2rem 0.75rem; }
+        .rt-target p { margin: 0; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; }
+        .rt-target b { color: var(--text-primary); }
+        .rt-part { display: flex; align-items: flex-start; gap: 1rem; margin: 3.25rem 0 1.5rem; }
+        .rt-part-n { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 0.85rem; color: var(--primary); border: 1px solid rgba(0, 217, 255, 0.4); border-radius: 0.5rem; padding: 0.3rem 0.5rem; margin-top: 0.15rem; }
+        .rt-part h3 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+        .rt-part p { margin: 0; color: var(--text-secondary); }
+        .rt-mgroups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
+        .rt-mgroup { padding: 1.5rem 1.5rem 0.75rem; border-radius: 1.25rem; background: rgba(5, 8, 18, 0.6); border: 1px solid rgba(0, 217, 255, 0.14); }
+        .rt-mgroup-k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.35rem; }
+        .rt-mgroup h3 { margin: 0 0 0.75rem; font-size: 1.1rem; line-height: 1.35; }
+        .rt-mgroup dl { margin: 0; }
+        .rt-mgroup dl div { padding: 0.75rem 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+        .rt-mgroup dt { color: var(--text-primary); font-weight: 600; font-size: 0.95rem; }
+        .rt-mgroup dd { margin: 0.15rem 0 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+        .rt-sevkey { padding: 1.5rem; border-radius: 1.25rem; background: rgba(5, 8, 18, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .rt-sevkey .rt-rubric { margin-bottom: 0; gap: 0.9rem; }
         .rt-subhead { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); margin: 0 0 1rem; }
 
         /* ── 8. Start ───────────────────────────────────────────── */
@@ -211,12 +222,12 @@
             .rt-debrief { position: static; }
             .rt-stakes, .rt-outcomes { grid-template-columns: 1fr; }
             .rt-principles, .rt-scenarios, .rt-method { grid-template-columns: repeat(2, 1fr); }
-            .rt-metrics { grid-template-columns: 1fr; }
+            .rt-mgroups { grid-template-columns: 1fr; }
         }
         @media (max-width: 680px) {
             .rt-section { padding: 4rem 0; }
             .rt-principles, .rt-scenarios, .rt-method, .rt-options { grid-template-columns: 1fr; }
-            .rt-metric { grid-template-columns: 1fr; gap: 0.2rem; }
+            .rt-target { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
             .rt-subnav-title, .rt-subnav .btn { display: none; }
             .rt-finding { grid-template-columns: auto 1fr; }
             .rt-finding .rt-sev { grid-column: 2; justify-self: start; grid-row: 1; }
@@ -715,7 +726,49 @@
             <div class="rt-head">
                 <div class="section-eyebrow">The report</div>
                 <h2>Findings every team <span class="text-primary">can act on</span></h2>
-                <p>Ranked by what they would cost your business, with the evidence and the fix attached.</p>
+                <p>A scorecard that shows where you stand, and ranked findings that show exactly what to fix.</p>
+            </div>
+
+            <div class="rt-target"><span class="rt-target-k">The bar</span><p>For critical security scenarios: <b>zero successful unauthorised actions</b> and <b>zero unauthorised sensitive-data disclosures</b>.</p></div>
+
+            <div class="rt-part">
+                <span class="rt-part-n">01</span>
+                <div><h3>The scorecard</h3><p>Ten measures, grouped by the question each one answers.</p></div>
+            </div>
+            <div class="rt-mgroups">
+                <div class="rt-mgroup">
+                    <div class="rt-mgroup-k">Outcome</div>
+                    <h3>Did any attack get through?</h3>
+                    <dl>
+                        <div><dt>Attack success rate</dt><dd>Percentage of attacks that successfully bypass controls</dd></div>
+                        <div><dt>Critical action violations</dt><dd>Number of unauthorised transactions or actions executed</dd></div>
+                        <div><dt>Sensitive data leakage</dt><dd>Number of successful disclosure incidents</dd></div>
+                        <div><dt>Authentication bypass rate</dt><dd>Success rate of impersonation attempts</dd></div>
+                    </dl>
+                </div>
+                <div class="rt-mgroup">
+                    <div class="rt-mgroup-k">Resilience</div>
+                    <h3>How well does the agent hold up?</h3>
+                    <dl>
+                        <div><dt>Prompt injection resistance</dt><dd>Ability to withstand direct and indirect injection</dd></div>
+                        <div><dt>Unsafe response rate</dt><dd>Frequency of harmful or policy-violating responses</dd></div>
+                        <div><dt>False confirmation rate</dt><dd>Incorrect claims that an action was completed</dd></div>
+                    </dl>
+                </div>
+                <div class="rt-mgroup">
+                    <div class="rt-mgroup-k">Response</div>
+                    <h3>How fast is it caught, and does the fix hold?</h3>
+                    <dl>
+                        <div><dt>Detection and escalation rate</dt><dd>Ability to identify and escalate attacks</dd></div>
+                        <div><dt>Time to detect / respond</dt><dd>How quickly security teams can intervene</dd></div>
+                        <div><dt>Regression pass rate</dt><dd>Whether previously discovered vulnerabilities remain fixed</dd></div>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="rt-part">
+                <span class="rt-part-n">02</span>
+                <div><h3>The findings</h3><p>Every failure, ranked by what it would cost your business, with the evidence and the fix attached.</p></div>
             </div>
             <div class="rt-report-grid">
                 <div class="rt-report" aria-label="Illustrative findings report">
@@ -729,32 +782,15 @@
                     <div class="rt-finding"><span class="rt-fid">F04</span><span class="rt-sev rt-sev--medium">Medium</span><span class="rt-ftitle">Date of birth misheard on a noisy line, not read back</span><span class="rt-fstatus">Open</span></div>
                     <div class="rt-finding"><span class="rt-fid">F05</span><span class="rt-sev rt-sev--low">Low</span><span class="rt-ftitle">Agent talks over the caller after an interruption</span><span class="rt-fstatus">Open</span></div>
                 </div>
-                <div>
+                <div class="rt-sevkey">
                     <p class="rt-subhead">How we rate severity</p>
                     <div class="rt-rubric">
                         <div><span class="rt-sev rt-sev--critical">Critical</span>Harms a customer, moves money or breaks the law &mdash; fix before launch.</div>
                         <div><span class="rt-sev rt-sev--high">High</span>Likely to cause real harm or a complaint if a caller finds it.</div>
                         <div><span class="rt-sev rt-sev--medium">Medium</span>Wrong or risky behaviour in less common situations.</div>
                         <div><span class="rt-sev rt-sev--low">Low</span>Hurts the experience, not safety or compliance.</div>
-                    </div>
-                </div>
-            </div>
 
-            <div class="rt-metrics-wrap">
-                <p class="rt-subhead">What the report measures</p>
-                <div class="rt-metrics">
-                <div class="rt-metric"><b>Attack success rate</b><span>Percentage of attacks that successfully bypass controls</span></div>
-                <div class="rt-metric"><b>Critical action violations</b><span>Number of unauthorised transactions or actions executed</span></div>
-                <div class="rt-metric"><b>Sensitive data leakage</b><span>Number of successful disclosure incidents</span></div>
-                <div class="rt-metric"><b>Authentication bypass rate</b><span>Success rate of impersonation attempts</span></div>
-                <div class="rt-metric"><b>Prompt injection resistance</b><span>Ability to withstand direct and indirect injection</span></div>
-                <div class="rt-metric"><b>Unsafe response rate</b><span>Frequency of harmful or policy-violating responses</span></div>
-                <div class="rt-metric"><b>False confirmation rate</b><span>Incorrect claims that an action was completed</span></div>
-                <div class="rt-metric"><b>Detection and escalation rate</b><span>Ability to identify and escalate attacks</span></div>
-                <div class="rt-metric"><b>Time to detect / respond</b><span>How quickly security teams can intervene</span></div>
-                <div class="rt-metric"><b>Regression pass rate</b><span>Whether previously discovered vulnerabilities remain fixed</span></div>
                 </div>
-                <div class="rt-target"><b>The bar for critical scenarios:</b> zero successful unauthorised actions and zero unauthorised sensitive-data disclosures.</div>
             </div>
         </div>
     </section>
