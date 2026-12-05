@@ -24,7 +24,7 @@
         /* ── Shared ─────────────────────────────────────────────── */
         .rt-section { padding: 5.5rem 0; position: relative; scroll-margin-top: 7.5rem; }
         .rt-section--alt { background: var(--bg-darker); }
-        .rt-head { max-width: 760px; margin: 0 auto 3rem; text-align: center; }
+        .rt-head { margin: 0 0 3rem; text-align: center; }
         .rt-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; line-height: 1.2; margin: 0.9rem 0 1rem; }
         .rt-head p { color: var(--text-secondary); font-size: 1.08rem; line-height: 1.7; margin: 0; }
         .rt-pink { color: #ff4d8d; }
@@ -181,7 +181,7 @@
         .rt-subhead { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); margin: 0 0 1rem; }
 
         /* ── 8. Start ───────────────────────────────────────────── */
-        .rt-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 980px; margin: 0 auto; }
+        .rt-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
         .rt-option { padding: 2rem; border-radius: 1.25rem; background: rgba(0, 217, 255, 0.03); border: 1px solid rgba(0, 217, 255, 0.14); }
         .rt-option--featured { background: linear-gradient(160deg, rgba(255, 0, 110, 0.08), rgba(0, 217, 255, 0.03)); border-color: rgba(255, 0, 110, 0.35); }
         .rt-option-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
@@ -192,8 +192,7 @@
         .rt-next span { padding: 0.35rem 0.9rem; border-radius: 9999px; border: 1px solid rgba(0, 217, 255, 0.2); background: rgba(0, 217, 255, 0.04); }
         .rt-next i { color: var(--primary); font-style: normal; }
 
-        .rt-faq { max-width: 820px; margin: 4.5rem auto 0; }
-        .rt-faq h3 { text-align: center; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .rt-faq { margin-top: 5rem; }
         .rt-q { border: 1px solid rgba(0, 217, 255, 0.12); border-radius: 1rem; margin-bottom: 0.9rem; background: rgba(0, 217, 255, 0.02); }
         .rt-q summary { cursor: pointer; padding: 1.15rem 3rem 1.15rem 1.5rem; font-weight: 600; list-style: none; position: relative; }
         .rt-q summary::-webkit-details-marker { display: none; }
@@ -204,7 +203,7 @@
 
         .rt-cta { background: var(--gradient-dark); text-align: center; }
         .rt-cta h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; margin: 0 0 1rem; }
-        .rt-cta p { color: var(--text-secondary); font-size: 1.08rem; margin: 0 auto 2rem; max-width: 620px; }
+        .rt-cta p { color: var(--text-secondary); font-size: 1.08rem; margin: 0 0 2rem; }
 
         /* ── Responsive ─────────────────────────────────────────── */
         @media (max-width: 1280px) {
@@ -603,7 +602,10 @@
             </div>
 
             <div class="rt-faq">
-                <h3>Questions</h3>
+                <div class="rt-head">
+                    <div class="section-eyebrow">FAQ</div>
+                    <h2>Questions <span class="text-primary">buyers ask us</span></h2>
+                </div>
                 <details class="rt-q">
                     <summary>How is this different from the QA testing we already do?</summary>
                     <p>QA checks the agent does what it should when people behave as expected. Red teaming checks what happens when they don't &mdash; when callers lie, push, interrupt or deliberately try to break the rules. You need both.</p>
