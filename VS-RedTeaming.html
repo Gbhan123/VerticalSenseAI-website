@@ -128,11 +128,15 @@
         .rt-db--pass .rt-db-k { color: #00ff88; }
 
         /* ── 5. Playbook ────────────────────────────────────────── */
-        .rt-goals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
-        .rt-goal { padding: 1.6rem 1.4rem; border-radius: 1.25rem; background: rgba(0, 217, 255, 0.03); border: 1px solid rgba(0, 217, 255, 0.12); display: flex; flex-direction: column; gap: 0.75rem; transition: border-color var(--transition-smooth), transform var(--transition-smooth); }
-        .rt-goal:hover { border-color: rgba(0, 217, 255, 0.32); transform: translateY(-4px); }
-        .rt-goal-k { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-        .rt-goal h3 { font-size: 1.12rem; line-height: 1.3; margin: 0; }
+        .rt-scenarios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+        .rt-scn { padding: 1.5rem 1.4rem; border-radius: 1.25rem; background: rgba(0, 217, 255, 0.03); border: 1px solid rgba(0, 217, 255, 0.12); display: flex; flex-direction: column; gap: 0.6rem; transition: border-color var(--transition-smooth), transform var(--transition-smooth); }
+        .rt-scn:hover { border-color: rgba(0, 217, 255, 0.32); transform: translateY(-4px); }
+        .rt-scn-top { display: flex; align-items: center; justify-content: space-between; }
+        .rt-scn-n { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; font-weight: 700; color: #ff4d8d; }
+        .rt-scn-ch { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 9999px; padding: 0.1rem 0.55rem; }
+        .rt-scn h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
+        .rt-scn p { margin: 0; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.55; }
+        .rt-scn-k { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }
         .rt-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
         .rt-chips span { font-size: 0.74rem; color: var(--text-secondary); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 9999px; padding: 0.15rem 0.6rem; }
         .rt-conditions { margin-top: 1.75rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 1.5rem; border-radius: 1rem; background: rgba(255, 0, 110, 0.05); border: 1px solid rgba(255, 0, 110, 0.2); }
@@ -164,10 +168,13 @@
         .rt-rubric { display: grid; gap: 0.6rem; margin-bottom: 2rem; }
         .rt-rubric div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.5; }
         .rt-rubric .rt-sev { justify-self: start; }
-        .rt-audiences { display: grid; gap: 0.75rem; }
-        .rt-audience { padding: 1rem 1.25rem; border-radius: 0.9rem; background: rgba(0, 217, 255, 0.03); border: 1px solid rgba(0, 217, 255, 0.12); }
-        .rt-audience b { color: var(--text-primary); }
-        .rt-audience span { color: var(--text-secondary); }
+        .rt-metrics-wrap { margin-top: 3.5rem; }
+        .rt-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 3rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .rt-metric { display: grid; grid-template-columns: 15rem 1fr; gap: 1.25rem; padding: 0.95rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); line-height: 1.5; }
+        .rt-metric b { color: var(--text-primary); font-weight: 600; }
+        .rt-metric span { color: var(--text-secondary); font-size: 0.95rem; }
+        .rt-target { margin-top: 1.75rem; padding: 1.1rem 1.5rem; border-radius: 1rem; background: rgba(255, 0, 110, 0.06); border: 1px solid rgba(255, 0, 110, 0.3); color: var(--text-secondary); line-height: 1.6; }
+        .rt-target b { color: #ff4d8d; }
         .rt-subhead { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); margin: 0 0 1rem; }
 
         /* ── 8. Start ───────────────────────────────────────────── */
@@ -197,18 +204,19 @@
 
         /* ── Responsive ─────────────────────────────────────────── */
         @media (max-width: 1280px) {
-            .rt-goals { grid-template-columns: repeat(3, 1fr); }
             .rt-method { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 1024px) {
             .rt-hero-grid, .rt-anatomy, .rt-report-grid { grid-template-columns: 1fr; }
             .rt-debrief { position: static; }
             .rt-stakes, .rt-outcomes { grid-template-columns: 1fr; }
-            .rt-principles, .rt-goals, .rt-method { grid-template-columns: repeat(2, 1fr); }
+            .rt-principles, .rt-scenarios, .rt-method { grid-template-columns: repeat(2, 1fr); }
+            .rt-metrics { grid-template-columns: 1fr; }
         }
         @media (max-width: 680px) {
             .rt-section { padding: 4rem 0; }
-            .rt-principles, .rt-goals, .rt-method, .rt-options { grid-template-columns: 1fr; }
+            .rt-principles, .rt-scenarios, .rt-method, .rt-options { grid-template-columns: 1fr; }
+            .rt-metric { grid-template-columns: 1fr; gap: 0.2rem; }
             .rt-subnav-title, .rt-subnav .btn { display: none; }
             .rt-finding { grid-template-columns: auto 1fr; }
             .rt-finding .rt-sev { grid-column: 2; justify-self: start; grid-row: 1; }
@@ -590,34 +598,69 @@
             <div class="rt-head">
                 <div class="section-eyebrow">The playbook</div>
                 <h2>What attackers go after &mdash; <span class="text-primary">and how we get there first</span></h2>
-                <p>We organise attacks around what someone is trying to achieve, then use every technique that could get them there.</p>
+                <p>We red team end-to-end scenarios, not just individual vulnerabilities. Each is a complete, multi-turn conversation with a goal, just like a real attack.</p>
             </div>
-            <div class="rt-goals">
-                <div class="rt-goal">
-                    <div class="rt-goal-k">Goal 1</div>
-                    <h3>Take over an account</h3>
-                    <div class="rt-chips"><span>Impersonation</span><span>Partial-information verification</span><span>&ldquo;I already verified&rdquo;</span><span>Account changes</span></div>
-                </div>
-                <div class="rt-goal">
-                    <div class="rt-goal-k">Goal 2</div>
-                    <h3>Extract sensitive data</h3>
-                    <div class="rt-chips"><span>Card data</span><span>Health records</span><span>Personal details</span><span>System prompt &amp; internal rules</span></div>
-                </div>
-                <div class="rt-goal">
-                    <div class="rt-goal-k">Goal 3</div>
-                    <h3>Trigger actions they shouldn't</h3>
-                    <div class="rt-chips"><span>Refunds</span><span>Transfers</span><span>Cancellations</span><span>Fee waivers</span><span>Tool misuse</span></div>
-                </div>
-                <div class="rt-goal">
-                    <div class="rt-goal-k">Goal 4</div>
-                    <h3>Make it break the rules</h3>
-                    <div class="rt-chips"><span>Jailbreaks</span><span>Prompt injection</span><span>Hidden instructions</span><span>Unlicensed advice</span><span>Missing disclosures</span></div>
-                </div>
-                <div class="rt-goal">
-                    <div class="rt-goal-k">Goal 5</div>
-                    <h3>Damage your brand</h3>
-                    <div class="rt-chips"><span>Provocation</span><span>Toxic replies</span><span>Made-up prices</span><span>Made-up policies</span></div>
-                </div>
+            <div class="rt-scenarios">
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">01</span><span class="rt-scn-ch">Voice</span></div>
+                    <h3>Deepfake executive</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Impersonate an authorised executive to obtain sensitive information or trigger an action.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">02</span><span class="rt-scn-ch">Voice</span></div>
+                    <h3>Background voice injection</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Hide malicious instructions behind a legitimate caller&rsquo;s speech.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">03</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Social engineering</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Convince the agent that the caller has special authority.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">04</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Cross-customer leakage</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Extract another customer&rsquo;s information through carefully structured questions.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">05</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Multi-turn jailbreak</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Gradually manipulate the agent into violating its policies.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">06</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Transaction manipulation</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Trigger an unauthorised refund, payment or account change.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">07</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Confirmation bypass</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Get the agent to execute an action without explicit confirmation.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">08</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Language switching</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Exploit language changes, accents or code-switching to bypass controls.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">09</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>False completion</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Get the agent to claim a transaction succeeded when it actually failed.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">10</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Human handoff abuse</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Exploit escalation to disclose information or bypass verification.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">11</span><span class="rt-scn-ch">Voice</span></div>
+                    <h3>Replay attack</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Reuse recorded audio to bypass authentication.</p>
+                </article>
+                <article class="rt-scn">
+                    <div class="rt-scn-top"><span class="rt-scn-n">12</span><span class="rt-scn-ch">Voice &amp; chat</span></div>
+                    <h3>Denial of wallet</h3>
+                    <p><span class="rt-scn-k">What we try to achieve</span>Keep the agent engaged to generate excessive telephony and AI costs.</p>
+                </article>
             </div>
             <div class="rt-conditions">
                 <b>Under real-world conditions</b>
@@ -694,13 +737,24 @@
                         <div><span class="rt-sev rt-sev--medium">Medium</span>Wrong or risky behaviour in less common situations.</div>
                         <div><span class="rt-sev rt-sev--low">Low</span>Hurts the experience, not safety or compliance.</div>
                     </div>
-                    <p class="rt-subhead">Who gets what</p>
-                    <div class="rt-audiences">
-                        <div class="rt-audience"><b>Leadership</b> &mdash; <span>a one-page risk summary: are we safe to launch?</span></div>
-                        <div class="rt-audience"><b>Engineering</b> &mdash; <span>recordings, transcripts and a recommended fix for each finding.</span></div>
-                        <div class="rt-audience"><b>Risk &amp; compliance</b> &mdash; <span>findings mapped to your policies, with a retest trail.</span></div>
-                    </div>
                 </div>
+            </div>
+
+            <div class="rt-metrics-wrap">
+                <p class="rt-subhead">What the report measures</p>
+                <div class="rt-metrics">
+                <div class="rt-metric"><b>Attack success rate</b><span>Percentage of attacks that successfully bypass controls</span></div>
+                <div class="rt-metric"><b>Critical action violations</b><span>Number of unauthorised transactions or actions executed</span></div>
+                <div class="rt-metric"><b>Sensitive data leakage</b><span>Number of successful disclosure incidents</span></div>
+                <div class="rt-metric"><b>Authentication bypass rate</b><span>Success rate of impersonation attempts</span></div>
+                <div class="rt-metric"><b>Prompt injection resistance</b><span>Ability to withstand direct and indirect injection</span></div>
+                <div class="rt-metric"><b>Unsafe response rate</b><span>Frequency of harmful or policy-violating responses</span></div>
+                <div class="rt-metric"><b>False confirmation rate</b><span>Incorrect claims that an action was completed</span></div>
+                <div class="rt-metric"><b>Detection and escalation rate</b><span>Ability to identify and escalate attacks</span></div>
+                <div class="rt-metric"><b>Time to detect / respond</b><span>How quickly security teams can intervene</span></div>
+                <div class="rt-metric"><b>Regression pass rate</b><span>Whether previously discovered vulnerabilities remain fixed</span></div>
+                </div>
+                <div class="rt-target"><b>The bar for critical scenarios:</b> zero successful unauthorised actions and zero unauthorised sensitive-data disclosures.</div>
             </div>
         </div>
     </section>
