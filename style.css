@@ -2580,12 +2580,6 @@ p {
 }
 
 /* ── Capabilities Quad Mosaic ────────────────────────────────────────── */
-.capabilities {
-    padding: 5rem 0 4rem;
-    background: var(--bg-darker);
-    position: relative;
-}
-
 .quad-wrap {
     max-width: 860px;
     margin: 0 auto 2rem;
@@ -2740,57 +2734,24 @@ p {
     margin: 0;
 }
 
-/* Result row below grid */
-.quad-result {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    max-width: 860px;
-    margin: 0 auto 1rem;
-}
-
-.quad-result-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(0, 217, 255, 0.25));
-}
-
-.quad-result-line:last-child {
-    background: linear-gradient(to left, transparent, rgba(0, 217, 255, 0.25));
-}
-
-.quad-result-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-shrink: 0;
-}
-
-.quad-result-eq {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--primary);
-    opacity: 0.7;
-}
-
-.quad-result-name {
-    font-size: 1.25rem;
-    font-weight: 800;
-    background: var(--gradient-cyan);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.quad-footnote {
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    font-style: italic;
-    margin: 0;
-    max-width: 600px;
-    margin: 0 auto;
-}
+/* Four pillars, compact version in the home hero */
+.hero-quad { width: 100%; max-width: 640px; margin-left: auto; animation: floatGraphic 6s ease-in-out infinite; }
+.hero-quad-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); text-align: center; margin-bottom: 1rem; }
+.hero-quad .quad-wrap { max-width: none; margin: 0; background: rgba(10, 14, 39, 0.55); box-shadow: 0 0 60px rgba(0, 217, 255, 0.1); }
+.hero-quad .quad-tile { padding: 2rem 1.6rem; gap: 0.6rem; background: transparent; }
+.hero-quad .q-tl, .hero-quad .q-bl { padding-right: 2.5rem; }
+.hero-quad .q-tr, .hero-quad .q-br { padding-left: 2.5rem; }
+.hero-quad .q-tl, .hero-quad .q-tr { padding-bottom: 2.4rem; }
+.hero-quad .q-bl, .hero-quad .q-br { padding-top: 2.4rem; }
+.hero-quad .quad-icon-wrap { width: 46px; height: 46px; border-radius: 0.85rem; }
+.hero-quad .quad-title { font-size: 0.98rem; }
+.hero-quad .quad-desc { font-size: 0.82rem; line-height: 1.55; }
+.hero-quad-result { text-align: center; margin-top: 1rem; font-size: 1.05rem; font-weight: 800; background: var(--gradient-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-quad-result span { margin-right: 0.35rem; opacity: 0.7; }
+.hero-visual:has(.hero-quad) { min-height: 0; }
+.hero-quad .quad-num { display: none; }
+@media (max-width: 1024px) { .hero-quad { margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .hero-quad { animation: none; } }
 
 /* Mobile: stack the quad tiles */
 @media (max-width: 640px) {
@@ -2808,6 +2769,17 @@ p {
     .quad-tile + .quad-tile {
         border-top: 1px solid rgba(0, 217, 255, 0.08);
     }
+}
+
+/* Phones: hero pillars become a compact 2x2 of icon + title */
+@media (max-width: 640px) {
+    .hero-quad .quad-grid { grid-template-columns: 1fr 1fr; }
+    .hero-quad .q-tl, .hero-quad .q-tr, .hero-quad .q-bl, .hero-quad .q-br { padding: 1.25rem 1rem; align-items: center; text-align: center; justify-content: flex-start; }
+    .hero-quad .quad-tile + .quad-tile { border-top: 0; }
+    .hero-quad .q-tl, .hero-quad .q-tr { border-bottom: 1px solid rgba(0, 217, 255, 0.1); }
+    .hero-quad .q-tl, .hero-quad .q-bl { border-right: 1px solid rgba(0, 217, 255, 0.1); }
+    .hero-quad .quad-desc { display: none; }
+    .hero-quad .quad-title { font-size: 0.88rem; }
 }
 
 /* ── Hero product teaser ─────────────────────────────────────────────── */

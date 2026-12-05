@@ -16,7 +16,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="style.css?v=20261212">
+    <link rel="stylesheet" href="style.css?v=20261214">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
                 </div>
                 <div class="nav-menu" id="navMenu">
                     <a href="#home" class="nav-link">Home</a>
-                    <a href="#capabilities" class="nav-link">Services</a>
+                    <a href="#services" class="nav-link">Services</a>
                     <a href="#riscos" class="nav-link">Products <span class="nav-new-badge">New</span></a>
                     <a href="#solutions" class="nav-link">Industries</a>
                     <a href="#insights" class="nav-link">Insights</a>
@@ -91,52 +91,70 @@
                 </div>
                 <div class="hero-image">
                     <div class="hero-visual">
-                        <svg viewBox="0 0 400 400" class="hero-graphic" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(0, 217, 255, 0.1)" stroke-width="1"/>
-                            <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(0, 217, 255, 0.15)" stroke-width="1"/>
-                            <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(0, 217, 255, 0.2)" stroke-width="1"/>
-                            <g class="core-node">
-                                <circle cx="200" cy="200" r="25" fill="rgba(0, 217, 255, 0.3)" stroke="rgba(0, 217, 255, 0.8)" stroke-width="2"/>
-                                <circle cx="200" cy="200" r="15" fill="rgba(0, 217, 255, 0.8)"/>
-                                <circle cx="200" cy="200" r="5" fill="#ffffff"/>
-                            </g>
-                            <g class="node-group node-1">
-                                <line x1="200" y1="200" x2="200" y2="80" stroke="rgba(0, 217, 255, 0.3)" stroke-width="2"/>
-                                <circle cx="200" cy="80" r="18" fill="rgba(0, 217, 255, 0.2)" stroke="rgba(0, 217, 255, 0.6)" stroke-width="2"/>
-                                <circle cx="200" cy="80" r="8" fill="rgba(0, 217, 255, 0.7)"/>
-                            </g>
-                            <g class="node-group node-2">
-                                <line x1="200" y1="200" x2="320" y2="200" stroke="rgba(0, 217, 255, 0.3)" stroke-width="2"/>
-                                <circle cx="320" cy="200" r="18" fill="rgba(255, 0, 110, 0.2)" stroke="rgba(255, 0, 110, 0.6)" stroke-width="2"/>
-                                <circle cx="320" cy="200" r="8" fill="rgba(255, 0, 110, 0.7)"/>
-                            </g>
-                            <g class="node-group node-3">
-                                <line x1="200" y1="200" x2="200" y2="320" stroke="rgba(0, 217, 255, 0.3)" stroke-width="2"/>
-                                <circle cx="200" cy="320" r="18" fill="rgba(0, 217, 255, 0.2)" stroke="rgba(0, 217, 255, 0.6)" stroke-width="2"/>
-                                <circle cx="200" cy="320" r="8" fill="rgba(0, 217, 255, 0.7)"/>
-                            </g>
-                            <g class="node-group node-4">
-                                <line x1="200" y1="200" x2="80" y2="200" stroke="rgba(0, 217, 255, 0.3)" stroke-width="2"/>
-                                <circle cx="80" cy="200" r="18" fill="rgba(255, 0, 110, 0.2)" stroke="rgba(255, 0, 110, 0.6)" stroke-width="2"/>
-                                <circle cx="80" cy="200" r="8" fill="rgba(255, 0, 110, 0.7)"/>
-                            </g>
-                            <g class="node-group node-5">
-                                <line x1="200" y1="200" x2="280" y2="120" stroke="rgba(0, 217, 255, 0.2)" stroke-width="1.5" stroke-dasharray="5,5"/>
-                                <circle cx="280" cy="120" r="14" fill="rgba(0, 217, 255, 0.15)" stroke="rgba(0, 217, 255, 0.5)" stroke-width="1.5"/>
-                            </g>
-                            <g class="node-group node-6">
-                                <line x1="200" y1="200" x2="280" y2="280" stroke="rgba(0, 217, 255, 0.2)" stroke-width="1.5" stroke-dasharray="5,5"/>
-                                <circle cx="280" cy="280" r="14" fill="rgba(0, 217, 255, 0.15)" stroke="rgba(0, 217, 255, 0.5)" stroke-width="1.5"/>
-                            </g>
-                            <g class="node-group node-7">
-                                <line x1="200" y1="200" x2="120" y2="120" stroke="rgba(0, 217, 255, 0.2)" stroke-width="1.5" stroke-dasharray="5,5"/>
-                                <circle cx="120" cy="120" r="14" fill="rgba(0, 217, 255, 0.15)" stroke="rgba(0, 217, 255, 0.5)" stroke-width="1.5"/>
-                            </g>
-                            <g class="node-group node-8">
-                                <line x1="200" y1="200" x2="120" y2="280" stroke="rgba(0, 217, 255, 0.2)" stroke-width="1.5" stroke-dasharray="5,5"/>
-                                <circle cx="120" cy="280" r="14" fill="rgba(0, 217, 255, 0.15)" stroke="rgba(0, 217, 255, 0.5)" stroke-width="1.5"/>
-                            </g>
-                        </svg>
+                        <div class="hero-quad">
+                            <div class="hero-quad-label">Four pillars of <span class="text-primary">Vertical AI</span></div>
+                        <div class="quad-wrap">
+                            <div class="quad-grid">
+
+                                <!-- Center badge -->
+                                <div class="quad-center">
+                                    <div class="quad-center-badge">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                    </div>
+                                </div>
+
+                                <!-- Q1: Top-left -->
+                                <div class="quad-tile q-tl">
+                                    <span class="quad-num">01</span>
+                                    <div class="quad-icon-wrap">
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/><path d="M12 17v4"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="quad-title">Product / Frontend Engineering</h3>
+                                    <p class="quad-desc">Intuitive, scalable interfaces and product experiences that bring AI capabilities to end users.</p>
+                                </div>
+
+                                <!-- Q2: Top-right -->
+                                <div class="quad-tile q-tr">
+                                    <span class="quad-num">02</span>
+                                    <div class="quad-icon-wrap">
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="quad-title">Agents &amp; AI Engineering</h3>
+                                    <p class="quad-desc">Autonomous AI agents and LLM-powered systems that reason, act, and adapt in real time.</p>
+                                </div>
+
+                                <!-- Q3: Bottom-left -->
+                                <div class="quad-tile q-bl">
+                                    <span class="quad-num">03</span>
+                                    <div class="quad-icon-wrap">
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="quad-title">Data Engineering &amp; Integration</h3>
+                                    <p class="quad-desc">Robust pipelines, real-time data streams, and integration layers that power intelligent systems.</p>
+                                </div>
+
+                                <!-- Q4: Bottom-right -->
+                                <div class="quad-tile q-br">
+                                    <span class="quad-num">04</span>
+                                    <div class="quad-icon-wrap">
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                            <polygon points="12 2 2 7 12 12 22 7"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="quad-title">Enterprise Systems Expertise</h3>
+                                    <p class="quad-desc">Deep knowledge of enterprise architectures and platforms to embed AI seamlessly into existing operations.</p>
+                                </div>
+
+                            </div><!-- end quad-grid -->
+                        </div><!-- end quad-wrap -->
+                            <div class="hero-quad-result"><span>=</span> VerticalSense.AI</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -166,91 +184,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Capabilities Quad Mosaic -->
-    <section id="capabilities" class="capabilities">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-eyebrow">What We Bring</div>
-                <h2 class="section-title">Four Pillars of <span class="text-primary">Vertical AI</span></h2>
-                <p class="section-description">The unique combination of capabilities that makes VerticalSense.AI different</p>
-            </div>
-
-            <div class="quad-wrap">
-                <div class="quad-grid">
-
-                    <!-- Center badge -->
-                    <div class="quad-center">
-                        <div class="quad-center-badge">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </div>
-                    </div>
-
-                    <!-- Q1: Top-left -->
-                    <div class="quad-tile q-tl">
-                        <span class="quad-num">01</span>
-                        <div class="quad-icon-wrap">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/><path d="M12 17v4"/>
-                            </svg>
-                        </div>
-                        <h3 class="quad-title">Product / Frontend Engineering</h3>
-                        <p class="quad-desc">Intuitive, scalable interfaces and product experiences that bring AI capabilities to end users.</p>
-                    </div>
-
-                    <!-- Q2: Top-right -->
-                    <div class="quad-tile q-tr">
-                        <span class="quad-num">02</span>
-                        <div class="quad-icon-wrap">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                                <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
-                            </svg>
-                        </div>
-                        <h3 class="quad-title">Agents &amp; AI Engineering</h3>
-                        <p class="quad-desc">Autonomous AI agents and LLM-powered systems that reason, act, and adapt in real time.</p>
-                    </div>
-
-                    <!-- Q3: Bottom-left -->
-                    <div class="quad-tile q-bl">
-                        <span class="quad-num">03</span>
-                        <div class="quad-icon-wrap">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
-                            </svg>
-                        </div>
-                        <h3 class="quad-title">Data Engineering &amp; Integration</h3>
-                        <p class="quad-desc">Robust pipelines, real-time data streams, and integration layers that power intelligent systems.</p>
-                    </div>
-
-                    <!-- Q4: Bottom-right -->
-                    <div class="quad-tile q-br">
-                        <span class="quad-num">04</span>
-                        <div class="quad-icon-wrap">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                                <polygon points="12 2 2 7 12 12 22 7"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
-                            </svg>
-                        </div>
-                        <h3 class="quad-title">Enterprise Systems Expertise</h3>
-                        <p class="quad-desc">Deep knowledge of enterprise architectures and platforms to embed AI seamlessly into existing operations.</p>
-                    </div>
-
-                </div><!-- end quad-grid -->
-            </div><!-- end quad-wrap -->
-
-            <!-- Result row -->
-            <div class="quad-result">
-                <span class="quad-result-line"></span>
-                <div class="quad-result-brand">
-                    <span class="quad-result-eq">=</span>
-                    <span class="quad-result-name">VerticalSense.AI</span>
-                </div>
-                <span class="quad-result-line"></span>
-            </div>
-            <p class="quad-footnote">End-to-end seamless vertical product and solution &mdash; loosely coupled architecture with microservices</p>
-
-        </div>
-    </section>
-
 
     <!-- Products Section -->
     <section id="riscos" class="products-section">
